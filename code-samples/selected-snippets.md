@@ -72,6 +72,8 @@ export function dryRunAutomationRule(input: {
     matched: match,
     wouldCreateAlert: match,
     wouldCreateWorkOrder: match && input.rule.createWorkOrder,
+    wouldSendEmail: match && input.rule.sendEmail,
+    matchedRuleIds: match ? [input.rule.id] : [],
     reason: match ? "condition_matched" : "condition_not_matched",
   };
 }

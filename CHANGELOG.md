@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- Reworked README into a portfolio-ready CMMS automation technical case study.
+- Added public-safe PNG architecture, pipeline, dry-run, guardrail, and rule-builder visuals.
+- Updated screenshot and asset documentation for published visuals.
+- Aligned data-flow diagram with the README Mermaid flow.
+
 ## 1.0.0
 
 - Created public-safe CMMS automation technical showcase.
