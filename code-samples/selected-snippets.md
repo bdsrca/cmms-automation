@@ -1,14 +1,14 @@
-# Selected Code Walkthrough
+# Code Examples
 
-These snippets are public-safe examples that represent the automation patterns described in the
-showcase. They are intentionally shortened and sanitized.
+These snippets are public-safe examples of the automation behavior described in the README. They
+are intentionally shortened and sanitized.
 
 ## Snippet 1: Preset-Based Rule Draft Starts Disabled
 
-### Why this matters
+### What it does
 
-Automation rules should be easy to start but hard to accidentally enable. A preset gives admins
-safe defaults while the disabled state prevents immediate operational side effects.
+Creates a rule draft from a known preset. The returned rule includes tenant context, trigger
+fields, default severity, and a disabled state.
 
 ### Code
 
@@ -42,18 +42,17 @@ export function createDraftRule(input: {
 }
 ```
 
-### Design Notes
+### Behavior
 
-- Presets reduce configuration mistakes.
-- Disabled-first creation supports safer rollout.
-- The rule still carries tenant context before it is saved.
+The rule can be reviewed or dry-run before activation. It does not create alerts or work-order
+actions until an admin enables it.
 
 ## Snippet 2: Dry Run Uses Runtime Matching Without Side Effects
 
-### Why this matters
+### What it does
 
-Admins need to test a rule before enabling it. Dry-run mode should use the same matching logic
-as runtime evaluation, but it should not create alerts, send emails, or open work orders.
+Evaluates a sample event against a rule and returns preview fields for the UI. The function uses
+condition matching but does not write alerts, send emails, or open work orders.
 
 ### Code
 
@@ -79,18 +78,17 @@ export function dryRunAutomationRule(input: {
 }
 ```
 
-### Design Notes
+### Behavior
 
-- Dry run and runtime evaluation share condition matching.
-- The result is a preview object, not a write operation.
-- The design reduces risk before enabling automation for a tenant.
+The preview result tells the admin whether the rule matched and what actions would run after
+activation.
 
 ## Snippet 3: Idempotent Alert Creation
 
-### Why this matters
+### What it does
 
-Event streams can retry or deliver duplicate messages. Alert creation should avoid producing
-multiple open alerts for the same rule and entity during the same event window.
+Creates an alert only when there is not already an open alert for the same tenant, rule, entity,
+and event key.
 
 ### Code
 
@@ -131,18 +129,17 @@ export async function createAutomationAlert(input: {
 }
 ```
 
-### Design Notes
+### Behavior
 
-- Idempotency keeps retries from creating duplicate operational noise.
-- The lookup includes tenant, rule, entity, event, and status.
-- The response tells the caller whether a new alert was created.
+The caller receives the alert and a `created` flag, so retries can reuse an existing alert
+instead of creating duplicate operational noise.
 
 ## Snippet 4: Andon Threshold Classification
 
-### Why this matters
+### What it does
 
-Andon rules should be simple enough for admins to understand. This example classifies waiting
-parts and red-priority keywords with a small set of tenant-configurable settings.
+Classifies a work-order signal as `normal`, `yellow`, or `red` from waiting-parts age and
+tenant-configured priority keywords.
 
 ### Code
 
@@ -170,18 +167,17 @@ export function classifyAndonState(input: {
 }
 ```
 
-### Design Notes
+### Behavior
 
-- The rule is inspectable and easy to explain to operations teams.
-- Tenant settings change behavior without code edits.
-- Keyword normalization reduces avoidable matching errors.
+Tenant settings change Andon behavior without code edits. Priority text is normalized before
+keyword matching.
 
 ## Snippet 5: Notification Delivery Plan Avoids Invalid Recipients
 
-### Why this matters
+### What it does
 
-Notification automation can become noisy or unsafe if recipient lists are not validated. A
-delivery plan should separate configuration review from actual sending.
+Builds a delivery plan from notification settings and recipient input. Invalid recipients are
+filtered before any send operation is considered.
 
 ### Code
 
@@ -210,8 +206,7 @@ export function buildNotificationPlan(input: {
 }
 ```
 
-### Design Notes
+### Behavior
 
-- Invalid recipient input does not proceed to delivery.
-- The reason field makes skipped notifications observable.
-- The function returns a plan, keeping delivery separate from validation.
+The returned plan explains whether delivery should proceed and why a notification was skipped.
+Delivery remains separate from validation.

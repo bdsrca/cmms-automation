@@ -6,6 +6,7 @@
 - Added public-safe PNG architecture, pipeline, dry-run, guardrail, and rule-builder visuals.
 - Updated screenshot and asset documentation for published visuals.
 - Aligned data-flow diagram with the README Mermaid flow.
+- Adjusted README and code examples toward a system-centered feature-documentation style.
 
 ## 1.0.0
 

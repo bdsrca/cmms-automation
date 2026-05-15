@@ -3,7 +3,7 @@
 This project is a public-safe technical showcase of a CMMS automation layer designed for
 enterprise maintenance operations.
 
-The goal is not to present a simple rules demo. The goal is to show how a CMMS can turn
+The goal is not to present a simple rules demo. It shows how a CMMS can turn
 operational events - low stock, waiting parts, equipment downtime, work-order lifecycle changes,
 notification triggers, and scheduled reporting windows - into controlled alerts,
 admin-reviewed automation outcomes, email notifications, Andon signals, and scheduled report
@@ -35,15 +35,14 @@ Core capabilities:
 - Auto-report scheduling with delivery health
 - Public-safe observability without exposing raw private operational payloads
 
-## Why This Matters
+## Background and Use Cases
 
 Maintenance teams repeatedly respond to conditions such as low stock, aging work orders,
 equipment-down status, delayed parts, closed work orders, weekly report cycles, and supervisor
 notifications.
 
 Without automation, teams rely on manual review, tribal knowledge, inbox monitoring, and delayed
-follow-up. That creates operational lag and makes it harder to understand why a response did or
-did not happen.
+follow-up. That creates operational lag and makes each response harder to audit.
 
 Automation in a CMMS cannot be hidden or careless. It must be:
 
@@ -56,13 +55,12 @@ Automation in a CMMS cannot be hidden or careless. It must be:
 - Safe from notification spam
 - Clear about why an alert or report was produced
 
-This showcase treats automation as an enterprise workflow layer. Rules are configured through
-admin-reviewed settings, tested with dry-run previews, and executed through controlled action
-planning.
+Rules are configured through admin-reviewed settings, tested with dry-run previews, and executed
+through controlled action planning.
 
-## What I Built
+## Feature Overview
 
-I built a public-safe case study around four connected automation surfaces.
+The automation layer has four connected surfaces.
 
 ### Automation Rules
 
@@ -90,11 +88,9 @@ validation, delivery health, and clear skipped-send reasons.
 Scheduled report delivery with recipients, schedule windows, enablement controls, test send, and
 delivery health.
 
-The design keeps reporting configuration visible instead of hiding scheduled delivery behavior
-inside a background task.
-
-The design keeps admin control in the foreground. Rules can start disabled, be dry-run against
-sample payloads, and expose preview results before they affect real users.
+Report configuration stays visible instead of being hidden inside a background task. Across all
+four surfaces, rules can start disabled, be dry-run against sample payloads, and expose preview
+results before they affect real users.
 
 ## High-Level Architecture
 
@@ -110,7 +106,7 @@ The architecture is organized into five layers:
   logs
 
 This separation keeps event detection, rule evaluation, action planning, delivery, and
-observability easier to test independently.
+observability independent enough to test and review.
 
 ## End-to-End Workflow
 
@@ -161,7 +157,7 @@ The setup loop and runtime loop share the same evaluation model:
 
 ![Automation guardrails and rollout boundaries](assets/automation-guardrails.png)
 
-## Technical Highlights
+## Implementation Notes
 
 - **Tenant-aware boundaries:** Rules, thresholds, notification settings, and report schedules
   are scoped to a tenant before evaluation.
@@ -182,7 +178,7 @@ The setup loop and runtime loop share the same evaluation model:
 - **Public-safe observability:** Runtime logs should capture metadata, statuses, IDs, and error
   reasons without storing raw private operational payloads.
 
-## Engineering Constraints
+## Operating Constraints
 
 This feature was designed around constraints that matter in enterprise CMMS software:
 
@@ -201,52 +197,32 @@ This feature was designed around constraints that matter in enterprise CMMS soft
 
 ![Automation rule builder mockup](screenshots/automation-rule-builder.png)
 
-What it demonstrates:
-
-- **Product workflow:** Admins configure presets, triggers, actions, safety controls, dry-run
-  preview, and runtime status in one reviewable flow.
-- **Engineering decision:** Rule setup is disabled-first and dry-run capable before activation.
-- **Technical capability:** The UI surfaces tenant-aware configuration, duplicate-safe planning,
-  and preview-only results.
+The rule builder groups presets, triggers, action toggles, safety controls, dry-run preview, and
+runtime status in one reviewable screen.
 
 ### Automation Architecture
 
 ![Tenant-aware CMMS automation architecture](assets/automation-hero.png)
 
-What it demonstrates:
-
-- **Product workflow:** Operational events become alerts, notifications, optional work-order
-  actions, Andon status, and report delivery.
-- **Engineering decision:** Presets, rule builder, dry run, tenant filters, and idempotency sit
-  between raw events and outcomes.
-- **Technical capability:** Tenant isolation, role access, recipient validation, and sanitized
-  logs are treated as part of the automation system.
+The architecture view shows operational events flowing through presets, dry-run preview, tenant
+filters, and idempotency before alerts, emails, work-order actions, Andon status, or report
+delivery are produced.
 
 ### Dry-Run Evaluation
 
 ![Dry-run evaluation preview](assets/dry-run-preview.png)
 
-What it demonstrates:
-
-- **Product workflow:** Admins can test automation with sample event payloads before activation.
-- **Engineering decision:** Dry-run mode returns preview fields without creating alerts, emails,
-  or work orders.
-- **Technical capability:** Matching logic is reusable across preview and runtime execution.
+The dry-run view shows a sample inventory event evaluated against a rule, returning preview
+fields without creating an alert, sending an email, or opening a work order.
 
 ### Guardrails and Rollout Boundaries
 
 ![Automation guardrails and rollout boundaries](assets/automation-guardrails.png)
 
-What it demonstrates:
+The guardrails view summarizes tenant isolation, role filters, disabled-first rollout, recipient
+validation, and metadata-only runtime logs.
 
-- **Product workflow:** Automation can be reviewed, enabled, snoozed, or blocked through visible
-  operational controls.
-- **Engineering decision:** Tenant isolation, role filters, disabled-first rollout, recipient
-  validation, and metadata-only logs reduce operational risk.
-- **Technical capability:** Runtime observability explains status, outcomes, and skipped reasons
-  without exposing raw private data.
-
-## Selected Code Walkthrough
+## Code Examples
 
 The selected snippets are in
 [code-samples/selected-snippets.md](code-samples/selected-snippets.md). They use sanitized,
@@ -258,9 +234,10 @@ representative TypeScript examples to explain implementation patterns:
 - Andon threshold classification
 - Notification recipient validation and safe delivery planning
 
-## What This Project Demonstrates
+## Portfolio Scope
 
-This project demonstrates practical engineering ability across several layers:
+This repository documents the system behavior and implementation boundaries behind a CMMS
+automation layer:
 
 - CMMS domain modeling
 - Multi-tenant SaaS architecture
@@ -274,7 +251,7 @@ This project demonstrates practical engineering ability across several layers:
 - Idempotency and duplicate-safe action planning
 - Public-safe observability and documentation
 
-## Why This Is Different from a Basic Rules Demo
+## Scope Compared With a Basic Rules Demo
 
 A basic rules demo checks a condition and runs an action. This project models the surrounding
 enterprise behavior that makes automation safe to use in a CMMS.
@@ -283,9 +260,8 @@ It starts from operational presets, keeps configuration tenant-scoped, supports 
 rollout, exposes dry-run previews, separates alert creation from notification delivery, adds
 Andon threshold tuning, and makes report schedules visible to admins.
 
-That difference matters because CMMS automation can affect real operational workflows. A rule
-must be understandable, testable, reversible, observable, and safe from duplicate or noisy
-outputs.
+CMMS automation can affect real operational workflows, so each rule needs a clear configuration
+path, a preview mode, a disabled state, and observable runtime outcomes.
 
 ## Future Improvements
 

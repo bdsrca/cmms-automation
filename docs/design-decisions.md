@@ -1,48 +1,45 @@
-# Design Decisions
+# Configuration Notes
 
-## Presets Instead of Blank Rules
+This document summarizes the main configuration choices used by the automation layer.
 
-**Decision:** Start rule creation from operational presets such as low stock, work-order status,
-or equipment down.
+## Presets
 
-**Why:** Presets encode known CMMS event patterns and reduce configuration errors.
+Rule creation starts from operational presets such as low stock, work-order status, equipment
+down, or scheduled report delivery.
 
-**Risk reduced:** Admins are less likely to create rules with mismatched metrics, entity types,
-or action defaults.
+Presets keep the setup path predictable. They prefill the metric, entity type, operator,
+default threshold, severity, and action defaults so admins are not building event logic from a
+blank form.
 
-## Disabled-First Rule Creation
+## Disabled-First Rules
 
-**Decision:** New rules can be saved disabled.
+New rules can be saved disabled.
 
-**Why:** Automation should be reviewable before it affects operational workflows.
-
-**Risk reduced:** A draft or test rule cannot accidentally send emails or create work-order
-actions immediately after saving.
+This keeps a draft rule from sending notifications, creating alerts, or planning work-order
+actions before an admin has reviewed it.
 
 ## Dry-Run Preview
 
-**Decision:** The evaluator supports preview mode.
+Dry-run preview evaluates a sample event through the same condition-matching path used at
+runtime.
 
-**Why:** Admins need to understand what a rule would do before enabling it.
+The output is a preview object with fields such as `matched`, `wouldCreateAlert`,
+`wouldCreateWorkOrder`, `wouldSendEmail`, `matchedRuleIds`, and `reason`. No alert, email,
+report, or work-order action is created during dry run.
 
-**Risk reduced:** Preview mode catches bad thresholds, wrong operators, missing recipients, and
-unexpected event shape before runtime.
+## Separate Outputs
 
-## Separate Alerting From Notification Delivery
+Alert creation, optional work-order action planning, email notification, and report delivery are
+treated as separate outputs.
 
-**Decision:** Alert records, work-order actions, email notifications, and reports are modeled as
-separate outputs.
+A rule can create an alert without sending an email. A report can have schedule and recipient
+settings without being tied to a single alert. This keeps each operational outcome easier to
+enable, test, pause, or troubleshoot.
 
-**Why:** A rule match does not always mean every downstream action should run.
+## Metadata-Oriented Runtime Logs
 
-**Risk reduced:** The system can create a visible alert without sending email noise or opening a
-work order unless explicitly configured.
+Runtime logs should store metadata and outcomes: rule ID, tenant scope, event type, match
+result, delivery status, skipped reason, and error state.
 
-## Metadata-Oriented Logging
-
-**Decision:** Runtime logs should record metadata and outcomes rather than raw private payloads.
-
-**Why:** Operators need troubleshooting information, but public-safe and privacy-conscious
-systems should avoid duplicating sensitive operational text.
-
-**Risk reduced:** Logs remain useful without becoming an uncontrolled copy of private CMMS data.
+They should not store raw private payloads such as work-order descriptions, customer names,
+emails, production URLs, or private operational notes.
