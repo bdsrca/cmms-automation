@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="620" viewBox="0 0 1500 620" role="img" aria-label="CMMS automation pipeline">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 34px Arial, sans-serif; fill: #0f1f46; }
+      .box { fill: #f8fbff; stroke: #9bbcf2; stroke-width: 2; }
+      .box2 { fill: #f7fffd; stroke: #7ccbc3; stroke-width: 2; }
+      .text { font: 700 18px Arial, sans-serif; fill: #10203f; }
+      .small { font: 600 15px Arial, sans-serif; fill: #40516f; }
+      .arrow { stroke: #2563eb; stroke-width: 3.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1500" height="620"/>
+  <text class="title" x="505" y="65">Automation Setup to Runtime Pipeline</text>
+
+  <rect class="box" x="45" y="160" width="170" height="110" rx="16"/>
+  <text class="text" x="83" y="208">Select</text>
+  <text class="text" x="78" y="236">Preset</text>
+  <line class="arrow" x1="220" y1="215" x2="275" y2="215"/>
+
+  <rect class="box" x="285" y="160" width="190" height="110" rx="16"/>
+  <text class="text" x="335" y="208">Configure</text>
+  <text class="text" x="335" y="236">Rule</text>
+  <line class="arrow" x1="480" y1="215" x2="535" y2="215"/>
+
+  <rect class="box2" x="545" y="145" width="210" height="140" rx="16"/>
+  <text class="text" x="605" y="195">Dry Run</text>
+  <text class="small" x="590" y="225">Preview only</text>
+  <text class="small" x="582" y="250">No side effects</text>
+  <line class="arrow" x1="760" y1="215" x2="815" y2="215"/>
+
+  <rect class="box" x="825" y="160" width="190" height="110" rx="16"/>
+  <text class="text" x="880" y="208">Save</text>
+  <text class="text" x="858" y="236">Disabled</text>
+  <line class="arrow" x1="1020" y1="215" x2="1075" y2="215"/>
+
+  <rect class="box" x="1085" y="160" width="190" height="110" rx="16"/>
+  <text class="text" x="1146" y="208">Enable</text>
+  <text class="text" x="1130" y="236">After Review</text>
+  <line class="arrow" x1="1180" y1="275" x2="1180" y2="340"/>
+
+  <rect class="box2" x="1010" y="345" width="340" height="130" rx="16"/>
+  <text class="text" x="1075" y="392">Runtime Evaluation</text>
+  <text class="small" x="1072" y="423">Tenant event matches enabled rules</text>
+  <text class="small" x="1083" y="448">Action plan records outcome</text>
+
+  <rect class="box" x="360" y="360" width="500" height="88" rx="16"/>
+  <text class="text" x="415" y="410">Outputs: alerts, optional work orders, email, reports, logs</text>
+  <line class="arrow" x1="1005" y1="410" x2="870" y2="410"/>
+</svg>

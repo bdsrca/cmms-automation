@@ -1,0 +1,16 @@
+flowchart LR
+    A[Admin Selects Preset] --> B[Draft Rule]
+    B --> C[Dry Run Sample Event]
+    C --> D[Preview Result]
+    D --> E[Save Disabled Rule]
+    E --> F[Enable After Review]
+    F --> G[Incoming Tenant Event]
+    G --> H[Rule Match]
+    H --> I[Action Planner]
+    I --> J[Alert]
+    I --> K[Optional Work Order Action]
+    I --> L[Email Notification]
+    I --> M[Report Delivery]
+    J --> N[Status and Logs]
+    L --> N
+    M --> N

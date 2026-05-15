@@ -1,0 +1,20 @@
+flowchart TD
+    A[Operational Events] --> B[Automation UI]
+    B --> C[Settings API]
+    C --> D[Automation Rule Service]
+    C --> E[Andon Settings Service]
+    C --> F[Notification Settings Service]
+    C --> G[Auto Report Service]
+    D --> H[(Tenant-Scoped Rules)]
+    E --> I[(Tenant Thresholds)]
+    F --> J[(Notification Config)]
+    G --> K[(Report Schedules)]
+    D --> L[Evaluation Engine]
+    E --> L
+    L --> M[Alert Planner]
+    L --> N[Optional Work Order Action]
+    F --> O[Email Delivery Planner]
+    G --> P[Report Delivery Planner]
+    M --> Q[(Runtime Status and Logs)]
+    O --> Q
+    P --> Q

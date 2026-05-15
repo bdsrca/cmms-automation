@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant Admin
+    participant UI
+    participant API
+    participant Rules
+    participant Evaluator
+    participant Store
+    participant Delivery
+
+    Admin->>UI: Select preset and configure threshold
+    UI->>API: Dry-run rule with sample event
+    API->>Evaluator: Validate trigger and action plan
+    Evaluator-->>API: Preview result
+    API-->>UI: Return preview
+    Admin->>UI: Save disabled rule
+    UI->>API: Persist tenant-scoped rule
+    API->>Rules: Normalize and validate settings
+    Rules->>Store: Save disabled rule
+    Store-->>Rules: Saved rule
+    Rules-->>API: Safe response
+    API-->>UI: Rule created
+    Delivery-->>Evaluator: Runtime event arrives later
+    Evaluator->>Store: Load enabled tenant rules
+    Evaluator->>Delivery: Plan alert, email, or report action

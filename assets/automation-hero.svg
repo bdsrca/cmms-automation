@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="780" viewBox="0 0 1500 780" role="img" aria-label="Tenant-aware CMMS automation architecture">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f8fbff; stroke: #b8cdf4; stroke-width: 2; }
+      .panel2 { fill: #f7fffd; stroke: #9bd8d2; stroke-width: 2; }
+      .box { fill: #ffffff; stroke: #c6d6ee; stroke-width: 1.7; }
+      .title { font: 700 28px Arial, sans-serif; fill: #0f1f46; }
+      .text { font: 700 18px Arial, sans-serif; fill: #10203f; }
+      .small { font: 600 15px Arial, sans-serif; fill: #40516f; }
+      .guard { font: 700 24px Arial, sans-serif; fill: #0f3b5f; }
+      .arrow { stroke: #2563eb; stroke-width: 4; fill: none; marker-end: url(#arrowhead); }
+      .dot { fill: #2563eb; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1500" height="780"/>
+
+  <rect class="panel" x="45" y="55" width="350" height="540" rx="20"/>
+  <text class="title" x="92" y="105">Operational Events</text>
+  <g transform="translate(85 145)">
+    <rect class="box" x="0" y="0" width="270" height="62" rx="12"/>
+    <text class="text" x="58" y="39">Low Stock</text>
+    <rect class="box" x="0" y="78" width="270" height="62" rx="12"/>
+    <text class="text" x="58" y="117">Waiting Parts</text>
+    <rect class="box" x="0" y="156" width="270" height="62" rx="12"/>
+    <text class="text" x="58" y="195">Equipment Down</text>
+    <rect class="box" x="0" y="234" width="270" height="62" rx="12"/>
+    <text class="text" x="58" y="273">WO Created / Closed</text>
+    <rect class="box" x="0" y="312" width="270" height="62" rx="12"/>
+    <text class="text" x="58" y="351">Report Schedule</text>
+  </g>
+
+  <rect class="panel" x="520" y="55" width="440" height="540" rx="20"/>
+  <text class="title" x="585" y="105">Controlled Automation Layer</text>
+  <g transform="translate(595 145)">
+    <rect class="box" x="0" y="0" width="290" height="58" rx="12"/>
+    <text class="text" x="76" y="37">Preset Rule Builder</text>
+    <rect class="box" x="0" y="76" width="290" height="58" rx="12"/>
+    <text class="text" x="85" y="113">Dry-Run Preview</text>
+    <rect class="box" x="0" y="152" width="290" height="58" rx="12"/>
+    <text class="text" x="77" y="189">Trigger Evaluation</text>
+    <rect class="box" x="0" y="228" width="290" height="58" rx="12"/>
+    <text class="text" x="63" y="265">Andon Classification</text>
+    <rect class="box" x="0" y="304" width="290" height="58" rx="12"/>
+    <text class="text" x="75" y="341">Delivery Planning</text>
+    <rect class="box" x="0" y="380" width="290" height="58" rx="12"/>
+    <text class="text" x="92" y="417">Runtime Status</text>
+  </g>
+
+  <rect class="panel2" x="1100" y="55" width="355" height="540" rx="20"/>
+  <text class="title" x="1160" y="105">Automation Outputs</text>
+  <g transform="translate(1138 155)">
+    <rect class="box" x="0" y="0" width="280" height="70" rx="12"/>
+    <text class="text" x="84" y="43">Alerts</text>
+    <rect class="box" x="0" y="92" width="280" height="70" rx="12"/>
+    <text class="text" x="61" y="135">Optional Work Orders</text>
+    <rect class="box" x="0" y="184" width="280" height="70" rx="12"/>
+    <text class="text" x="70" y="227">Email Notifications</text>
+    <rect class="box" x="0" y="276" width="280" height="70" rx="12"/>
+    <text class="text" x="78" y="319">Auto Reports</text>
+  </g>
+
+  <line class="arrow" x1="395" y1="325" x2="505" y2="325"/>
+  <line class="arrow" x1="960" y1="325" x2="1085" y2="325"/>
+
+  <rect class="panel" x="140" y="635" width="1220" height="85" rx="20"/>
+  <text class="guard" x="310" y="688">Tenant Isolation</text>
+  <circle class="dot" cx="565" cy="680" r="6"/>
+  <text class="guard" x="610" y="688">Role Access</text>
+  <circle class="dot" cx="805" cy="680" r="6"/>
+  <text class="guard" x="850" y="688">Disabled-First Rollout</text>
+  <circle class="dot" cx="1130" cy="680" r="6"/>
+  <text class="guard" x="1175" y="688">Safe Logs</text>
+</svg>

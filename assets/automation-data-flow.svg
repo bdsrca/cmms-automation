@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="640" viewBox="0 0 1500 640" role="img" aria-label="CMMS automation data flow">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 34px Arial, sans-serif; fill: #0f1f46; }
+      .box { fill: #f8fbff; stroke: #9bbcf2; stroke-width: 2; }
+      .decision { fill: #fffdf2; stroke: #d6a300; stroke-width: 2; }
+      .out { fill: #f7fffd; stroke: #0f766e; stroke-width: 2; }
+      .text { font: 700 18px Arial, sans-serif; fill: #10203f; }
+      .small { font: 600 15px Arial, sans-serif; fill: #40516f; }
+      .arrow { stroke: #2563eb; stroke-width: 3.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1500" height="640"/>
+  <text class="title" x="525" y="65">Event Evaluation and Action Flow</text>
+
+  <rect class="box" x="60" y="235" width="170" height="100" rx="16"/>
+  <text class="text" x="102" y="278">Tenant</text>
+  <text class="text" x="105" y="306">Event</text>
+  <line class="arrow" x1="235" y1="285" x2="290" y2="285"/>
+
+  <rect class="box" x="300" y="235" width="190" height="100" rx="16"/>
+  <text class="text" x="350" y="278">Rule</text>
+  <text class="text" x="337" y="306">Lookup</text>
+  <line class="arrow" x1="495" y1="285" x2="550" y2="285"/>
+
+  <rect class="decision" x="560" y="225" width="210" height="120" rx="16"/>
+  <text class="text" x="615" y="278">Trigger</text>
+  <text class="text" x="605" y="306">Matched?</text>
+  <line class="arrow" x1="775" y1="285" x2="830" y2="285"/>
+
+  <rect class="box" x="840" y="235" width="195" height="100" rx="16"/>
+  <text class="text" x="882" y="278">Action</text>
+  <text class="text" x="878" y="306">Planner</text>
+
+  <line class="arrow" x1="1035" y1="285" x2="1110" y2="175"/>
+  <rect class="out" x="1120" y="120" width="250" height="70" rx="14"/>
+  <text class="text" x="1208" y="163">Alert</text>
+
+  <line class="arrow" x1="1035" y1="285" x2="1110" y2="275"/>
+  <rect class="out" x="1120" y="240" width="250" height="70" rx="14"/>
+  <text class="text" x="1178" y="283">Email / Report</text>
+
+  <line class="arrow" x1="1035" y1="285" x2="1110" y2="395"/>
+  <rect class="out" x="1120" y="360" width="250" height="70" rx="14"/>
+  <text class="text" x="1162" y="403">Runtime Status</text>
+
+  <rect class="box" x="505" y="470" width="490" height="72" rx="16"/>
+  <text class="small" x="565" y="512">Dry run returns preview only; runtime writes planned outputs</text>
+</svg>
